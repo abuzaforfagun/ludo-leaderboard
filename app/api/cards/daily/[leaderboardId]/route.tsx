@@ -102,9 +102,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ lead
       {/* Table header */}
       <div style={{ display: 'flex', alignItems: 'center', padding: '12px 48px', background: '#0f172a' }}>
         <div style={{ flex: 1, color: '#475569', fontSize: 11, fontWeight: 700, display: 'flex' }}>{'PLAYER'}</div>
-        <div style={{ width: 90, color: '#475569', fontSize: 11, fontWeight: 700, display: 'flex', justifyContent: 'center' }}>{'MATCHES'}</div>
-        <div style={{ width: 80, color: '#475569', fontSize: 11, fontWeight: 700, display: 'flex', justifyContent: 'center' }}>{'WINS'}</div>
-        <div style={{ width: 80, color: '#475569', fontSize: 11, fontWeight: 700, display: 'flex', justifyContent: 'center' }}>{'LOSSES'}</div>
+        <div style={{ width: 80, color: '#475569', fontSize: 11, fontWeight: 700, display: 'flex', justifyContent: 'center' }}>{'MATCHES'}</div>
+        <div style={{ width: 70, color: '#475569', fontSize: 11, fontWeight: 700, display: 'flex', justifyContent: 'center' }}>{'WINS'}</div>
+        <div style={{ width: 70, color: '#475569', fontSize: 11, fontWeight: 700, display: 'flex', justifyContent: 'center' }}>{'LOSSES'}</div>
+        <div style={{ width: 74, color: '#475569', fontSize: 11, fontWeight: 700, display: 'flex', justifyContent: 'center' }}>{'WIN %'}</div>
       </div>
 
       {rows.length === 0
@@ -134,14 +135,19 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ lead
               </div>
               <div style={{ color: '#f1f5f9', fontSize: 18, fontWeight: 700, display: 'flex' }}>{r.username}</div>
             </div>
-            <div style={{ width: 90, display: 'flex', justifyContent: 'center' }}>
+            <div style={{ width: 80, display: 'flex', justifyContent: 'center' }}>
               <div style={{ color: '#94a3b8', fontSize: 17, display: 'flex' }}>{String(r.wins + r.losses)}</div>
             </div>
-            <div style={{ width: 80, display: 'flex', justifyContent: 'center' }}>
+            <div style={{ width: 70, display: 'flex', justifyContent: 'center' }}>
               <div style={{ color: '#4ade80', fontSize: 17, fontWeight: 700, display: 'flex' }}>{String(r.wins)}</div>
             </div>
-            <div style={{ width: 80, display: 'flex', justifyContent: 'center' }}>
+            <div style={{ width: 70, display: 'flex', justifyContent: 'center' }}>
               <div style={{ color: '#f87171', fontSize: 17, display: 'flex' }}>{String(r.losses)}</div>
+            </div>
+            <div style={{ width: 74, display: 'flex', justifyContent: 'center' }}>
+              <div style={{ color: '#facc15', fontSize: 16, fontWeight: 700, display: 'flex' }}>
+                {`${r.wins + r.losses > 0 ? Math.round((r.wins / (r.wins + r.losses)) * 100) : 0}%`}
+              </div>
             </div>
           </div>
         ))
