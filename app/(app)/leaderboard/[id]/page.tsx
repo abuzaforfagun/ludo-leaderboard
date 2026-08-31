@@ -119,13 +119,13 @@ export default function LeaderboardPage({ params }: { params: Promise<{ id: stri
   return (
     <div>
       {/* Header */}
-      <div className="flex items-start justify-between mb-6 gap-4">
-        <div>
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between mb-6 gap-4">
+        <div className="min-w-0">
           <div className="flex items-center gap-2 mb-1">
             <Link href="/dashboard" className="text-slate-500 hover:text-slate-300 text-sm">← Dashboard</Link>
           </div>
-          <h1 className="text-2xl font-bold text-slate-100">{lb.name}</h1>
-          <div className="flex items-center gap-2 mt-1">
+          <h1 className="text-2xl font-bold text-slate-100 break-words">{lb.name}</h1>
+          <div className="flex items-center gap-2 mt-1 flex-wrap">
             <span className="text-sm text-slate-400">Code: <span className="font-mono text-slate-300">{lb.secret_code}</span></span>
             <button onClick={copyCode} className="text-xs text-yellow-400 hover:text-yellow-300 transition-colors">
               {copied ? 'Copied!' : 'Copy'}
@@ -135,13 +135,13 @@ export default function LeaderboardPage({ params }: { params: Promise<{ id: stri
         <div className="flex gap-2 flex-shrink-0">
           <Link
             href={`/leaderboard/${id}/battleships`}
-            className="bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm font-medium px-3 py-2 rounded-lg transition-colors"
+            className="flex-1 sm:flex-none text-center bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm font-medium px-3 py-2 rounded-lg transition-colors"
           >
             ⚔️ Battleships
           </Link>
           <Link
             href={`/leaderboard/${id}/submit`}
-            className="bg-yellow-400 hover:bg-yellow-300 text-slate-900 text-sm font-medium px-3 py-2 rounded-lg transition-colors"
+            className="flex-1 sm:flex-none text-center bg-yellow-400 hover:bg-yellow-300 text-slate-900 text-sm font-medium px-3 py-2 rounded-lg transition-colors"
           >
             + Match
           </Link>
@@ -167,8 +167,8 @@ export default function LeaderboardPage({ params }: { params: Promise<{ id: stri
 
       {tab === 'rankings' && (
         <>
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex gap-2">
+          <div className="flex items-center justify-between mb-4 gap-2 flex-wrap">
+            <div className="flex gap-2 flex-wrap">
               {(Object.keys(PERIOD_LABELS) as Period[]).map(p => (
                 <button
                   key={p}
@@ -225,29 +225,29 @@ export default function LeaderboardPage({ params }: { params: Promise<{ id: stri
               <p>No matches yet for this period.</p>
             </div>
           ) : (
-            <div className="bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
-              <table className="w-full">
+            <div className="bg-slate-800 border border-slate-700 rounded-xl overflow-x-auto">
+              <table className="w-full min-w-[420px]">
                 <thead>
                   <tr className="border-b border-slate-700 text-xs text-slate-400 uppercase tracking-wide">
-                    <th className="text-left px-4 py-3">Rank</th>
-                    <th className="text-left px-4 py-3">Player</th>
-                    <th className="text-right px-4 py-3">W</th>
-                    <th className="text-right px-4 py-3">L</th>
-                    <th className="text-right px-4 py-3">Games</th>
-                    <th className="text-right px-4 py-3">Win %</th>
+                    <th className="text-left px-2 sm:px-4 py-3">Rank</th>
+                    <th className="text-left px-2 sm:px-4 py-3">Player</th>
+                    <th className="text-right px-2 sm:px-4 py-3">W</th>
+                    <th className="text-right px-2 sm:px-4 py-3">L</th>
+                    <th className="text-right px-2 sm:px-4 py-3">Games</th>
+                    <th className="text-right px-2 sm:px-4 py-3">Win %</th>
                   </tr>
                 </thead>
                 <tbody>
                   {rankings.map((r, i) => (
                     <tr key={r.id} className={`border-b border-slate-700/50 last:border-0 ${i === 0 ? 'bg-yellow-400/5' : ''}`}>
-                      <td className="px-4 py-3 text-sm">
+                      <td className="px-2 sm:px-4 py-3 text-sm whitespace-nowrap">
                         {i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : <span className="text-slate-500">{r.rank}</span>}
                       </td>
-                      <td className="px-4 py-3 font-medium text-slate-200">{r.username}</td>
-                      <td className="px-4 py-3 text-right text-emerald-400 font-semibold">{r.wins}</td>
-                      <td className="px-4 py-3 text-right text-red-400">{r.losses}</td>
-                      <td className="px-4 py-3 text-right text-slate-400">{r.total}</td>
-                      <td className="px-4 py-3 text-right text-slate-300 font-medium">
+                      <td className="px-2 sm:px-4 py-3 font-medium text-slate-200">{r.username}</td>
+                      <td className="px-2 sm:px-4 py-3 text-right text-emerald-400 font-semibold">{r.wins}</td>
+                      <td className="px-2 sm:px-4 py-3 text-right text-red-400">{r.losses}</td>
+                      <td className="px-2 sm:px-4 py-3 text-right text-slate-400">{r.total}</td>
+                      <td className="px-2 sm:px-4 py-3 text-right text-slate-300 font-medium">
                         {r.total > 0 ? Math.round((r.wins / r.total) * 100) : 0}%
                       </td>
                     </tr>
