@@ -32,6 +32,8 @@ export const api = {
         request(`/api/leaderboards/${id}/battleships`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ user1_id, user2_id }) }),
       get: (id: string, bsId: string, period: string) =>
         request(`/api/leaderboards/${id}/battleships/${bsId}?period=${period}`),
+      report: (id: string, bsId: string, type: 'weekly' | 'monthly') =>
+        request(`/api/leaderboards/${id}/battleships/${bsId}/report?type=${type}`),
     },
   },
 }
